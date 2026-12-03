@@ -205,8 +205,28 @@ export default function Hero() {
         )}
       </AnimatePresence>
 
-      {/* Outer div owns the centering transform; the inner link owns the animated one. */}
-      <div className="absolute left-1/2 top-[69.1%] z-10 -translate-x-1/2">
+      {/* Outer div owns the centering transform; the inner links own the animated ones. */}
+      <div className="absolute left-1/2 top-[69.1%] z-10 flex w-max -translate-x-1/2 items-center gap-[clamp(0.6rem,1vw,1.25rem)]">
+        <motion.a
+          href="tel:+919746155541"
+          aria-label="Call Do Studio on +91 97461 55541"
+          initial="hidden"
+          animate={state}
+          variants={{ hidden: { opacity: 0, scale: 0.4, y: 20 }, show: { opacity: 1, scale: 1, y: 0 } }}
+          transition={{ ...SPRING, delay: START + 0.6 }}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
+          className="group flex h-[clamp(2.75rem,3.1vw,3.73rem)] items-center gap-[0.45em] whitespace-nowrap rounded-full bg-[#f6f561] px-[clamp(1.1rem,1.28vw,1.53rem)] text-[clamp(1rem,1.719vw,2.06rem)] font-bold text-black shadow-md transition-colors hover:bg-white"
+        >
+          <Image
+            src="/images/home2/icon-phone.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="h-[0.95em] w-[0.95em] transition-transform duration-300 group-hover:-rotate-12"
+          />
+          Call Now
+        </motion.a>
         <motion.a
           href="https://api.whatsapp.com/send?phone=919746155541"
           target="_blank"
@@ -214,10 +234,10 @@ export default function Hero() {
           initial="hidden"
           animate={state}
           variants={{ hidden: { opacity: 0, scale: 0.4, y: 20 }, show: { opacity: 1, scale: 1, y: 0 } }}
-          transition={{ ...SPRING, delay: START + 0.6 }}
+          transition={{ ...SPRING, delay: START + 0.75 }}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
-          className="flex h-[clamp(2.5rem,3.1vw,3.73rem)] items-center rounded-full bg-white px-[clamp(1rem,1.28vw,1.53rem)] text-[clamp(0.95rem,1.719vw,2.06rem)] font-bold text-black shadow-md transition-colors hover:bg-[#f6f561]"
+          className="flex h-[clamp(2.75rem,3.1vw,3.73rem)] items-center whitespace-nowrap rounded-full bg-white px-[clamp(1.1rem,1.28vw,1.53rem)] text-[clamp(1rem,1.719vw,2.06rem)] font-bold text-black shadow-md transition-colors hover:bg-[#f6f561]"
         >
           Enquire Now
         </motion.a>
