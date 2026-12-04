@@ -69,8 +69,7 @@ export default function Cta() {
         <Reveal className="flex flex-col" delay={0.35}>
           {/* Line breaks follow the Figma copy on desktop. */}
           <p className="text-[clamp(1rem,1.875vw,2.25rem)] leading-[1.278] text-[#3e3e3e] md:mt-[1.6vw]">
-            Go beyond typical with Do Studio, the best digital marketing &amp; <br className="hidden md:block" />
-            advertising agency in Calicut. You&apos;re not just choosing a campaign, <br className="hidden md:block" />
+            Go beyond typical with Do Studio, the best digital marketing agency in Calicut. You&apos;re not just choosing a campaign, <br className="hidden md:block" />
             you&apos;re choosing a partner who understands your brand &amp; crafts <br className="hidden md:block" />
             meaningful stories that connect. Tell us about your project &amp; <br className="hidden md:block" />
             get a free strategy call

@@ -31,7 +31,7 @@ export const metadata = {
       "Digital Marketing and Branding agency in Calicut, Kerala...",
     images: [
       {
-        url: "https://cdn.sanity.io/images/0hjyj1bs/production/fd0e406fac5be662e3a12297817597b3b9c25080-8161x2283.png",
+        url: "/images/logo/og-logo.png",
         width: 1200,
         height: 630,
         alt: "Do Studio - Digital Marketing and Branding Agency",
@@ -44,7 +44,7 @@ export const metadata = {
     description:
       "Digital Marketing and Branding agency in Calicut, Kerala...",
     images: [
-      "https://cdn.sanity.io/images/0hjyj1bs/production/fd0e406fac5be662e3a12297817597b3b9c25080-8161x2283.png",
+      "/images/logo/og-logo.png",
     ],
   },
   // /home2 is the previous home page design. Its canonical points at the real home page ("/") and it's

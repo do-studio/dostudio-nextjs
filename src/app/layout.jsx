@@ -20,7 +20,12 @@ const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
+// Relative addresses in the metadata (like the share image) are resolved against this: the live site in production, and
+// the local server while developing, so the share image also shows up on localhost.
+const SITE = process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://dostudio.co.in";
+
 export const metadata = {
+  metadataBase: new URL(SITE),
   robots: "index, follow",
   openGraph: {
     title: "Digital Marketing Agency in Calicut, Branding Agency Calicut",
@@ -29,7 +34,7 @@ export const metadata = {
     url: "https://dostudio.co.in",
     images: [
       {
-        url: "https://cdn.sanity.io/images/0hjyj1bs/production/88a820889366024cefb0e05045fc37dadc7e7d1f-333x197.svg",
+        url: "/images/logo/og-logo.png",
         width: 1200,
         height: 630,
         alt: "Do Studio - Digital Marketing and Branding Agency",
@@ -43,7 +48,7 @@ export const metadata = {
     description:
       "Digital Marketing and Branding agency in Calicut, Kerala...",
     images: [
-      "https://cdn.sanity.io/images/0hjyj1bs/production/88a820889366024cefb0e05045fc37dadc7e7d1f-333x197.svg",
+      "/images/logo/og-logo.png",
     ],
   },
   other: {
