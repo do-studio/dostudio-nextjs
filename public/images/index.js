@@ -1,8 +1,8 @@
-import Logowhite from './logo/dologowht.svg';
+import Logowhite from './logo/do_fav.svg';
 import Logoblack from './logo/DoLgBL.svg';
 import LogoGreen from './logo/DoLgBY.svg';
 import LogoFav from './logo/do_fav.svg';
-import LogoDO from './logo/do-icon-bl.svg';
+import LogoDO from './logo/do_fav_1.svg';
 import LogoLoader from './logo/loader.gif'
 
 import LogoFav1 from './logo/do_fav_1.svg'
@@ -86,10 +86,10 @@ import WRK1 from './medias/wrrk1.webp'
 import WRK2 from './medias/wrrk2.webp'
 import testimage from './medias/test.webp'
 
-import doicn from './logo/doonlylogo.png'
-import dologo from './logo/do-log.svg'
-import doicnbl from './logo/do-icon-bl.svg'
-import doicnwh from './logo/do-iconwh.svg'
+import doicn from './logo/do_fav_1.svg'
+import dologo from './logo/do_fav_1.svg'
+import doicnbl from './logo/do_fav_1.svg'
+import doicnwh from './logo/do_fav_2.svg'
 
 import imgarrw from './logo/arrw.png'
 

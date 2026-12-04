@@ -41,7 +41,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://cdn.sanity.io/images/0hjyj1bs/production/fd0e406fac5be662e3a12297817597b3b9c25080-8161x2283.png",
+        url: "/images/logo/og-logo.png",
         width: 1200,
         height: 630,
         alt: "Do Studio - Digital Marketing and Branding Agency",
@@ -54,7 +54,7 @@ export const metadata = {
     description:
       "Do Studio is the best digital marketing agency in Calicut, offering Web Development, SEO, SMM, PPC & branding services. Get a free strategy call today!",
     images: [
-      "https://cdn.sanity.io/images/0hjyj1bs/production/fd0e406fac5be662e3a12297817597b3b9c25080-8161x2283.png",
+      "/images/logo/og-logo.png",
     ],
   },
   alternates: {

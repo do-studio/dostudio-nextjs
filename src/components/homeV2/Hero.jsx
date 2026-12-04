@@ -229,6 +229,7 @@ export default function Hero() {
         </motion.a>
         <motion.a
           href="https://api.whatsapp.com/send?phone=919746155541"
+          aria-label="Chat with Do Studio on WhatsApp"
           target="_blank"
           rel="noopener noreferrer"
           initial="hidden"
@@ -239,7 +240,7 @@ export default function Hero() {
           whileTap={{ scale: 0.94 }}
           className="flex h-[clamp(2.75rem,3.1vw,3.73rem)] items-center whitespace-nowrap rounded-full bg-white px-[clamp(1.1rem,1.28vw,1.53rem)] text-[clamp(1rem,1.719vw,2.06rem)] font-bold text-black shadow-md transition-colors hover:bg-[#f6f561]"
         >
-          Enquire Now
+          WhatsApp
         </motion.a>
       </div>
     </section>
