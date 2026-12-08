@@ -14,6 +14,8 @@ const SERVICE_ID = "service_inkkj5n";
 const TEMPLATE_ID = "template_jgdcpd8";
 const PUBLIC_KEY = "kj60QfQm-VcE4717P";
 const THANKS_MS = 3200;
+const FADE_MS = 500; // the form fades out, then the sad face shows
+const SAD_MS = 1000; // how long the sad face stays before the pop-up closes
 
 const field =
   "w-full rounded-[14px] border-[1.67px] border-[#1c1c1e] bg-white px-4 py-3 text-[clamp(1rem,1.1vw,1.2rem)] font-medium text-[#1c1c1e] outline-none transition-[box-shadow,transform] duration-200 placeholder:text-[#1c1c1e]/45 focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-[4px_4px_0_0_#1c1c1e]";
@@ -25,7 +27,10 @@ export default function HomePopup() {
   const [name, setName] = useState("");
   const [code, setCode] = useState("+91");
   const [phone, setPhone] = useState("");
+  const [leaving, setLeaving] = useState(false); // closed without sending: the form is fading out
+  const [sad, setSad] = useState(false); // ...and now the sad face shows
   const nameRef = useRef(null);
+  const timers = useRef([]);
 
   // Open once per visit, after DELAY.
   useEffect(() => {
@@ -37,6 +42,8 @@ export default function HomePopup() {
     }
     if (seen) return;
     const t = setTimeout(() => {
+      setLeaving(false);
+      setSad(false);
       setOpen(true);
       try {
         sessionStorage.setItem(SEEN_KEY, "true");
@@ -49,13 +56,24 @@ export default function HomePopup() {
 
   const close = useCallback(() => setOpen(false), []);
 
+  // Closing without sending (the cross, Esc, or a click outside): like the previous pop-up, the form fades away and a sad
+  // face shows for a second before the pop-up goes. After a successful send it closes straight away instead.
+  const dismiss = useCallback(() => {
+    if (sent) return close();
+    if (leaving) return;
+    setLeaving(true);
+    timers.current.push(setTimeout(() => setSad(true), FADE_MS));
+    timers.current.push(setTimeout(close, FADE_MS + SAD_MS));
+  }, [sent, leaving, close]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
   // While open: the page behind stays put, Esc closes, and the first field is focused.
   useEffect(() => {
     if (!open) return;
     const html = document.documentElement;
     const before = html.style.overflow;
     html.style.overflow = "hidden";
-    const onKey = (e) => e.key === "Escape" && close();
+    const onKey = (e) => e.key === "Escape" && dismiss();
     window.addEventListener("keydown", onKey);
     const focus = setTimeout(() => nameRef.current?.focus(), 450);
     return () => {
@@ -63,7 +81,7 @@ export default function HomePopup() {
       window.removeEventListener("keydown", onKey);
       clearTimeout(focus);
     };
-  }, [open, close]);
+  }, [open, dismiss]);
 
   // After a successful send, show the thank-you for a moment, then close.
   useEffect(() => {
@@ -98,7 +116,7 @@ export default function HomePopup() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          onClick={close}
+          onClick={dismiss}
           role="dialog"
           aria-modal="true"
           aria-label="Get a free consultation"
@@ -119,9 +137,17 @@ export default function HomePopup() {
             >
               {/* Front: the form. */}
               <div className="relative rounded-[clamp(20px,2vw,32px)] border-[1.67px] border-[#1c1c1e] bg-[#f6f561] p-[clamp(1.5rem,3vw,2.5rem)] shadow-[8px_8px_0_0_#1c1c1e] [backface-visibility:hidden]">
+                {/* The sad face, shown after the form has faded out. It is the text :( turned on its side, as before. */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${sad ? "opacity-100" : "opacity-0"}`}
+                >
+                  <span className="rotate-90 text-[clamp(4.5rem,9vw,8rem)] font-bold leading-none text-[#1c1c1e]">:(</span>
+                </div>
+                <div className={`transition-opacity duration-500 ${leaving ? "pointer-events-none opacity-0" : "opacity-100"}`}>
                 <button
                   type="button"
-                  onClick={close}
+                  onClick={dismiss}
                   aria-label="Close"
                   className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border-[1.67px] border-[#1c1c1e] bg-white text-lg text-[#1c1c1e] transition-colors hover:bg-[#1c1c1e] hover:text-white"
                 >
@@ -182,6 +208,7 @@ export default function HomePopup() {
                     {sending ? "Sending..." : "Submit"}
                   </button>
                 </form>
+                </div>
               </div>
 
               {/* Back: the thank-you. */}
