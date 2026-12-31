@@ -4,6 +4,7 @@ import {
   wrk2,
   wrk3,
   wrk4,
+  wrk6,
   wrk5,
   WRK1,
   BrandingCardImage,
@@ -51,16 +52,25 @@ const serviceData = [
     alt: `Best digital marketing agency in Calicut`,
     url: `/services/digital-marketing-agency-in-calicut`,
   },
-  {
+    {
     id: 3,
+    title: "Search Growth & Optimisation",
+    desc: "Put your business in front of the right people at the right time. Through strategic search optimisation, we help you capture customer intent, improve organic reach and turn online searches into potential customers.",
+    img: wrk6,
+    alt: `SEO company in calicut`,
+    url: `/seo-company-in-calicut`,
+  },
+  {
+    id: 4,
     title: "Website Development",
     desc: "Our website development services are focused on developing visually appealing, user-friendly, responsive websites that bring about customer engagement and ultimately meet business goals.",
     img: servicewebbg,
     alt: `SEO company in calicut`,
     url: `/services/web-development-company-in-calicut`,
   },
+
   {
-    id: 4,
+    id: 5,
     title: "package design",
     desc: "Our package design services combine creativity with functionality to create visually appealing and practical packaging that will help brand your product.",
     img: wrk3,
@@ -68,7 +78,7 @@ const serviceData = [
     url: `/our-works/package-design`,
   },
   {
-    id: 5,
+    id: 6,
     title: "Production",
     desc: `From concept to the final product, we're driven by detailed planning and seamless execution. Every work we produce is exceptional and sets high expectations in results that customers appreciate.`,
     img: wrk4,
@@ -76,7 +86,7 @@ const serviceData = [
     url: `/our-works/production`,
   },
   {
-    id: 6,
+    id: 7,
     title: "print design",
     desc: "We blend creativity with strategic thinking to ensure your packaging not only stands out on the shelf but also resonates with your target audience, driving sales and brand loyalty.",
     img: wrk1,
@@ -92,7 +102,7 @@ const page = () => {
         <h1 className=" h-full w-full text-4xl sm:text-5xl xl:text-7xl text-center font-black capitalize">
           our services
         </h1>
-        <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 md:gap-5 xl:gap-10 pt-10">
+        <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 md:gap-5 pt-10">
           {serviceData?.map((data, i) => (
             <FadeUp duration={0.3} delay={0.2 * i} key={i}>
               <Link

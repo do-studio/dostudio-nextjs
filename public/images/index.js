@@ -13,6 +13,7 @@ import wrk2 from './medias/work2.webp'
 import wrk3 from './medias/work3.webp'
 import wrk4 from './medias/work4.webp'
 import wrk5 from './medias/work5.webp'
+import wrk6 from './medias/services/SEO-Growth-Search-Analytics.webp'
 import DigitalMarketingCardPhoto from "../images/medias/services/digital-marketing/digital-marketing.webp"
 import WebsiteServiceBanner from "../images/medias/services/web/website-service-banner.webp"
 import CreativePosters from "../images/medias/services/digital-marketing/creative-posters.webp"
@@ -136,6 +137,7 @@ export {
     wrk3,
     wrk4,
     wrk5,
+    wrk6,
     clntkurikal,
     clntkmct1,
     clntimax,
